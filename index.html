@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Birthday Wish</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background-color: white;
+      font-family: 'Comic Sans MS', sans-serif;
+    }
+
+    #birthdayBtn {
+      padding: 12px;
+      padding-left: 30px;
+      padding-right: 30px;
+      font-size: 1.2rem;
+      font-weight: bold;
+      background: rgb(240, 1, 41);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    #birthdayBtn:hover {
+      background: #e03232;
+    }
+
+    .birthday-container {
+      display: none; 
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .birthday-cake {
+      width: 250px;
+      height: auto;
+      animation: bounce 1s infinite;
+    }
+
+    .birthday-button__text {
+      margin-top: 15px;
+      font-size: 1.8rem;
+      font-weight: bold;
+      color: rgb(79, 7, 234);
+    }
+
+    
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+  </style>
+</head>
+<body>
+   <button id="birthdayBtn" onclick="showCake()">👉✨Press Here 
+  </button>
+
+  <!-- Cake + Text -->
+  <div class="birthday-container" id="cakeContainer">
+    <img class="birthday-cake" src="data:image/png;base64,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" alt="Birthday Cake">
+    <div class="birthday-button__text">Happy Birthday💖🎂🎉</div>
+  </div>
+
+  <script>
+    function showCake() {
+      document.getElementById("birthdayBtn").style.display = "none"; 
+      document.getElementById("cakeContainer").style.display = "flex"; 
+    }
+  </script>
+</body>
+</html>
+
+
